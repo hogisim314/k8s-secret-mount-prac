@@ -1,0 +1,9 @@
+# src/main/resources/application-prd.yaml
+spring:
+  datasource:
+    url: jdbc:mysql://prod-db-server:3306/proddb
+    username: produser
+    password: prodpassword
+
+db:
+  password: ${DB_PWD}

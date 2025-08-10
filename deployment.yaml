@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secret-spring-deployment
+spec:
+  replicas: 1  # 실행할 Pod의 개수
+  selector:
+    matchLabels:
+      app: secret-spring
+  template:
+    metadata:
+      labels:
+        app: secret-spring
+    spec:
+      containers:
+        - name: secret-spring-app
+          image: hogisim314/secret-spring-app:latest 
+          env:
+            - name: DB_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret  # 생성한 Secret 이름
+                  key: db-password  # Secret에서 가져올 key
+          ports:
+            - containerPort: 8080
+

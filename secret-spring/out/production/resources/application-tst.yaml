@@ -1,0 +1,9 @@
+# src/main/resources/application-tst.yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/testdb
+    username: testuser
+    password: testpassword
+
+db:
+  password: ${db-password}
